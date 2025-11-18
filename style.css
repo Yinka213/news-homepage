@@ -1,0 +1,315 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    height: 100vh;
+    background-color: hsl(36, 100%, 99%);
+    font-family: "Barlow Condensed", sans-serif;
+    padding: 0 5rem;
+}
+
+
+
+/* 1ST SECTION */
+.nav-session{
+    height: 90px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+.navbar ul{
+    display: flex;
+    gap: 3rem;
+    flex-direction: row;
+    list-style: none;
+}
+.navbar a{
+    text-decoration: none;
+    color: hsl(227, 10%, 45%);
+}
+.navbar a:hover{
+    color: hsl(5, 85%, 63%);
+}
+.toggle_btn{
+    display: none;
+}
+.toggle_btn_close{
+    display: none;
+    width: 0;
+}
+.menu_icon{
+    display: none;
+}
+
+
+
+/* <!-- DROPDOWN_MENU FOR MOBILE --> */
+.dropdown_menu {
+    display: none;                  /* keep it rendered */
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100vh;
+    background-color: white;
+    z-index: 999;
+    color: black;
+    transform: translateX(100%);    /* off-screen initially */
+    opacity: 0;                     /* invisible */
+    pointer-events: none;           /* not clickable when hidden */
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.dropdown_menu.open {
+    transform: translateX(0);       /* slide in */
+    opacity: 1;   
+    pointer-events: auto;           /* clickable */
+}
+
+.close_dropdown {
+    position: absolute;
+    right: 1.5rem;
+    top: 2rem;
+}
+
+.dropdown_menu ul {
+    margin-top: 8rem;
+    padding: 1rem 1.5rem;                  
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    list-style: none;
+}
+.dropdown_menu a{
+    text-decoration: none;
+    color: hsl(240, 100%, 5%);
+}
+.dropdown_menu a:hover{
+    color: rgba(0, 0, 26, 0.5);
+}
+
+
+/* 2ND SECTION */
+.hero{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding-bottom: 2rem;
+}
+.the-main{
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    width: 65%;
+}
+.the-aside{
+    width: 30%;
+    background-color: hsl(240, 100%, 5%);
+    padding: 1.7rem 1rem;
+    height: fit-content;
+}
+.main-image{
+    width: 100%;
+    height: auto;
+}
+.mobile-image{
+    display: none;
+}
+.inner-main{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+.text-one{
+    width: 35%;
+}
+.textOne{
+    font-size: 2.65rem;
+    color: hsl(240, 100%, 5%);
+}
+.text-two{
+    position: relative;
+    width: 50%;
+}
+.text-paragraph{
+    color: hsl(226, 16%, 61%);
+}
+.read-btn{
+    background-color: hsl(5, 85%, 63%);
+    color: hsl(240, 100%, 5%);
+    font-weight: bold;
+    border: none;
+    padding: 0.6rem 1.5rem;
+    cursor: pointer;
+    position: absolute;
+    bottom: 0;
+}
+.read-btn:hover{
+    background-color: hsl(240, 100%, 5%);
+    color: #fff;
+}
+.aside-heading{
+    color: hsl(35, 77%, 62%);
+    font-size: 3.5rem;
+}
+.aside-text{
+    color: white;
+}
+.sub-heading:hover{
+    color: hsl(35, 77%, 62%);
+    cursor: pointer;
+}
+.decorate{
+    padding: 2rem 0;
+    border-bottom: 1px solid hsl(226, 16%, 61%);
+}
+.decor-two{
+    padding-top: 2rem;
+}
+.adjust{
+    width: 90%;
+}
+
+
+
+/* 3RD SECTION */
+.foot-section{
+    display: flex;justify-content: space-between;
+    flex-direction: row;
+    padding-top: 1.5rem;
+    padding-bottom: 50px;
+}
+.mini-last-section{
+    display: flex;
+    gap: 1rem;
+    flex-direction: row;
+}
+.foot-image{
+    width: 30%;
+}.foot-title{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 70%;
+}
+.add-size{
+    font-size: 1.1rem;
+}
+.add-size:hover{
+    color: hsl(5, 85%, 63%);
+    cursor: pointer;
+}
+.alt-color{
+    color: hsl(5, 85%, 63%);
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+
+
+
+
+/*RESPONSIVE DESIGN*/
+@media (max-width: 768px){
+    body{
+        padding: 0 1.5rem;
+    }
+
+
+    /* 1ST SECTION */
+    .navbar{
+        display:none;
+    }
+    .toggle_btn{
+        display: block;
+    }
+    .toggle_btn_close {
+        display: block; 
+    }
+    .menu_icon{
+        display: block;
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown_menu{
+        display: block;
+    }
+    .dropdown_menu.open + .toggle_btn_close {
+         display: block;
+    }
+
+
+    /* 2ND SECTION */
+    .hero{
+        flex-direction: column;
+        padding-bottom: 2rem;
+    }
+    .the-main{
+        gap: 0;
+        height: calc(100 - 80px);
+        width: 100%;
+        padding-bottom: 3rem;
+    }
+    .main-image{
+        display: none;
+    }
+    .mobile-image{
+        width: 100%;
+        display: block;
+    }
+    .inner-main{
+        padding-top: 1.5rem;
+        flex-direction: column;
+    }
+    .text-one{
+        width: 100%;
+    }
+    .text-two{
+        padding-top: 0.5rem;
+        width: 100%;
+        position: static;
+    }
+    .read-btn{
+        padding: 1.2rem 2.7rem;
+        margin-top: 1rem;
+        position: static;
+    }
+    .the-aside{
+        width: 100%;
+        padding: 1.8rem 1rem;
+    }
+    .aside-heading{
+        font-size: 3rem;
+    }
+    
+
+    /* 3RD SECTION */
+    .foot-section{
+        display: flex;
+        gap: 2.5rem;
+        flex-direction: column;
+    }  
+}
+
+
+
+
+
+
+/* .not-included{
+    width: min-content;
+    background-image: url('images/image-gaming-growth.jpg');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    color: transparent;
+    background-clip: text;
+    background-image: linear-gradient(to right, blue, green);
+    border: 5px solid;
+    border-radius: 50px;
+    border-image: linear-gradient(to right, orange, red, purple) 1;
+} */
